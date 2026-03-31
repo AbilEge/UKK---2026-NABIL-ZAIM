@@ -1,0 +1,188 @@
+/* GLOBAL SETTINGS */
+:root {
+    --primary-color: #1455d6;
+    --primary-hover: #1455d6;
+    --bg-dark: #0f0f0f;
+    --card-bg: #181818;
+    --accent-blue: #007bff;
+    --text-main: #ffffff;
+    --text-dim: #b3b3b3;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body { 
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif; 
+    background: radial-gradient(circle at top left, #1a1a1a, #0f0f0f); 
+    color: var(--text-main); 
+    margin: 0; 
+    padding: 0; 
+    line-height: 1.6;
+}
+
+h2, h3 { 
+    text-align: center; 
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+.container { 
+    width: 92%; 
+    max-width: 1100px; 
+    margin: 40px auto; 
+    background: var(--card-bg); 
+    padding: 30px; 
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--border-color);
+}
+
+/* FLEX BOX MODERN */
+.main-box { 
+    display: flex; 
+    gap: 25px; 
+    margin-top: 30px; 
+}
+
+.card-box { 
+    flex: 1; 
+    background: #222; 
+    padding: 30px; 
+    border-radius: 12px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.card-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* FORM STYLING */
+label { 
+    display: block; 
+    font-size: 0.9rem;
+    font-weight: 600; 
+    margin-bottom: 8px; 
+    color: var(--text-dim); 
+}
+
+input, select, textarea { 
+    width: 100%; 
+    padding: 12px 15px; 
+    margin-bottom: 20px; 
+    border-radius: 8px; 
+    border: 1px solid #333; 
+    background: #2a2a2a; 
+    color: white; 
+    box-sizing: border-box; 
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.2);
+    background: #333;
+}
+
+button { 
+    width: 100%; 
+    padding: 12px; 
+    background: var(--primary-color); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s; 
+}
+
+button:hover { 
+    background: var(--primary-hover); 
+    filter: brightness(1.1);
+}
+
+/* STAT CARDS */
+.stat-box { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px; 
+    margin-bottom: 25px; 
+}
+
+.card { 
+    padding: 20px; 
+    border-radius: 12px; 
+    text-align: center; 
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.red { background: linear-gradient(135deg, #ff4b2b, #ff416c); }
+.orange { background: linear-gradient(135deg, #f2994a, #f2e74c); }
+.green { background: linear-gradient(135deg, #11998e, #0165fb); }
+
+/* TABLE MODERNIZATION */
+table { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-top: 20px; 
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+table th { 
+    background-color: var(--accent-blue); 
+    color: white; 
+    padding: 15px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+table td { 
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+    padding: 14px; 
+    color: var(--text-dim);
+}
+
+table tr:hover td {
+    background: #252525;
+    color: #fff;
+}
+
+/* NOTIF & STATUS */
+.notif-box { 
+    background: var(--glass-bg); 
+    padding: 8px 15px; 
+    border-radius: 20px; 
+    border: 1px solid var(--border-color);
+}
+
+.notif-count { 
+    background: #3dcba5; 
+    padding: 2px 10px; 
+    border-radius: 50px; 
+    font-size: 0.8rem;
+}
+
+.status-menunggu { color: #ff0000; font-weight: bold; }
+.status-proses { color: #ff9500; font-weight: bold; }
+.status-selesai { color: #12a249; font-weight: bold; }
+
+/* CUSTOM SCROLLBAR (Optional but cool) */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0f0f0f; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .main-box { flex-direction: column; }
+    .container { width: 95%; padding: 15px; }
+    table { font-size: 12px; }
+}
